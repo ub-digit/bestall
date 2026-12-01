@@ -11,7 +11,7 @@ export const useLocations = () => {
   };
 
   const resetLocations = () => {
-    Object.assign(locations.value, []);
+    locations.value = [];
   };
 
   return {
