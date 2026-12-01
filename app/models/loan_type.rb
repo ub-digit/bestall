@@ -28,7 +28,7 @@ class LoanType
     @is_disabled = is_disabled
   end
 
-  def self.where(category_code:, item_type:, status_limitation:, attr_orderpermission:)
+  def self.where(category_code:, item_type:, item_restricted:, status_limitation:, attr_orderpermission:)
     loan_types = []
     LOAN_TYPES.sort_by {|lt|lt[:position]}.each do |lt|
 
@@ -42,11 +42,10 @@ class LoanType
       if lt[:id] == LOAN_TYPE_SEND_MATERIAL && !['SD', 'FT'].include?(category_code)
         next
       end
-
-      if lt[:id] == LOAN_TYPE_RESEARCHER_LOCKER && !['FORSKSKAP', 'SPECIALFORSK'].include?(attr_orderpermission)
+      if lt[:id] == LOAN_TYPE_RESEARCHER_LOCKER && (!['FORSKSKAP', 'SPECIALFORSK'].include?(attr_orderpermission) || item_restricted == '2')
         next
       end
-      if lt[:id] == LOAN_TYPE_DEPARTMENT && !['SPECIAL', 'SPECIALFORSK', 'PERS_UB', 'PENSION_UB'].include?(attr_orderpermission)
+      if lt[:id] == LOAN_TYPE_DEPARTMENT && (!['SPECIAL', 'SPECIALFORSK', 'PERS_UB', 'PENSION_UB'].include?(attr_orderpermission) || item_restricted == '2')
         next
       end
 
