@@ -11,7 +11,7 @@ export const useLoanTypes = () => {
   };
 
   const resetLoanTypes = () => {
-    Object.assign(loanTypes.value, []);
+    loanTypes.value = [];
   };
 
   return {
