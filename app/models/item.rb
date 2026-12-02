@@ -4,7 +4,8 @@ class Item
 
   attr_accessor :id, :biblio_id, :sublocation_id, :item_type, :barcode, :item_call_number, :ccode,
                 :copy_number, :public_notes, :due_date, :lost, :restricted, :not_for_loan, :is_reserved,
-                :withdrawn, :in_transit, :location_id, :stack, :location_name_sv,:sublocation_open_loc
+                :withdrawn, :in_transit, :location_id, :stack, :location_name_sv, :sublocation_open_loc,
+                :sublocation_open_pickup_loc
 
   attr_writer :found
 
@@ -17,6 +18,7 @@ class Item
     @sublocation_open_loc = sublocation_open_loc?
     @sublocation_name_sv = sublocation.name_sv
     @sublocation_name_en = sublocation.name_en
+    @sublocation_open_pickup_loc = sublocation_open_pickup_loc?
     @location_id = sublocation.location_id
     location = Location.find_by_id(@location_id)
     @location_name_sv = location.name_sv
@@ -92,6 +94,10 @@ class Item
 
   def sublocation_open_loc?
     Sublocation.find_by_id(@sublocation_id).is_open_loc == '1'
+  end
+
+  def sublocation_open_pickup_loc?
+    Sublocation.find_by_id(@sublocation_id).is_open_pickup_loc == '1'
   end
 
   def sublocation_kursbok_loc?
